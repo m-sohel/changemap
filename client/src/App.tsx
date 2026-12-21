@@ -1,52 +1,31 @@
-import { useEffect, useState } from 'react'
-type Health = { healthy: boolean; database: string }
+﻿import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
+import { Network } from 'lucide-react'
+import { MapsPage } from './features/maps/MapsPage'
+import { Workspace } from './features/maps/Workspace'
+
 export default function App() {
-  const [health, setHealth] = useState<Health | null>(null)
-  useEffect(() => {
-    const controller = new AbortController()
-    fetch('/api/health', { signal: controller.signal })
-      .then(async (response) => {
-        const body = await response.json()
-        if (!controller.signal.aborted)
-          setHealth({ healthy: response.ok, database: body.database })
-      })
-      .catch(() => {
-        if (!controller.signal.aborted)
-          setHealth({ healthy: false, database: 'unavailable' })
-      })
-    return () => controller.abort()
-  }, [])
   return (
-    <main className="mx-auto max-w-3xl px-8 py-16">
-      <p className="text-sm font-medium text-blue-400">ChangeMap</p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight">
-        Development workspace
-      </h1>
-      <p className="mt-3 text-slate-400">
-        Service dependency and change impact analyzer
-      </p>
-      <section
-        className="mt-10 rounded-xl border border-slate-700 bg-slate-900 p-6"
-        aria-live="polite"
-      >
-        <h2 className="text-lg font-medium">System status</h2>
-        <dl className="mt-4 space-y-3 text-sm">
-          <div className="flex justify-between">
-            <dt>API</dt>
-            <dd>
-              {health === null
-                ? 'Checking…'
-                : health.healthy
-                  ? 'Healthy'
-                  : 'Unavailable'}
-            </dd>
-          </div>
-          <div className="flex justify-between">
-            <dt>MongoDB</dt>
-            <dd>{health?.database ?? 'Checking…'}</dd>
-          </div>
-        </dl>
-      </section>
-    </main>
+    <BrowserRouter>
+      <header className="app-header">
+        <Link to="/" className="brand" aria-label="ChangeMap home">
+          <span className="brand-icon">
+            <Network size={22} strokeWidth={2.5} />
+          </span>
+          <span>
+            Change<span className="brand-accent">Map</span>
+          </span>
+        </Link>
+        <span className="header-divider" />
+        <Link to="/" className="header-nav">
+          Architecture maps
+        </Link>
+        <span className="header-label">Dependency & impact analysis</span>
+      </header>
+      <Routes>
+        <Route path="/" element={<MapsPage />} />
+        <Route path="/maps/:mapId" element={<Workspace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }

@@ -7,7 +7,7 @@
 
 Code0 extension installation has been verified. The developer confirmed successful account sign-in on 21 December 2026. Repository indexing and genuine Code0 development interactions are awaiting confirmation.
 
-The project foundation, graph analysis engine and REST backend were implemented with Codex.
+The project foundation, graph analysis engine, REST backend and initial frontend workflows were implemented with Codex.
 
 ## Interaction log
 
@@ -21,6 +21,6 @@ These activities are planned and require actual Code0 execution before they can 
 |---|---|---|
 | Verification checklist | Implement a targeted checklist generator based on affected services and dependency paths | Verify direct, indirect and isolated change scenarios |
 | Sample architecture | Implement a reproducible demo map with the e-commerce services and dependencies | Verify map contents and expected auth-service impact |
-| Interactive graph | Implement impact highlighting and dependency direction indicators | Run the analysis workflow and inspect accessible graph labels |
-| Analysis history UI | Implement the history browser and saved report detail view using the existing endpoints | Open a saved report after subsequent map edits |
+| Risk indicator | Implement an accessible reusable risk badge for the analysis UI | Inspect all four visible risk labels and verify integration with reports |
+| Report export | Implement a downloadable analysis report using the saved report snapshot | Verify exported metadata, impact groups, paths and risk reasons |
 

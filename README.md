@@ -2,6 +2,13 @@
 
 Service dependency and change impact analyzer built with React, Express, Node.js and MongoDB.
 
+## Features
+
+- Create architecture maps and register services with type and criticality.
+- Connect services using directed dependencies, inspect connections, and arrange nodes on an interactive graph.
+- Analyze potential downstream impact with cycle-safe traversal, shortest dependency paths, and documented risk rules.
+- Browse saved analysis reports and compare results across map revisions.
+
 ## Local development
 
 Requires Node.js 22.12+ and npm.
@@ -30,5 +37,5 @@ The health endpoint at `GET /api/health` returns 200 when MongoDB responds, or 5
 
 The client uses Vite, React and Tailwind. The Express API connects to MongoDB through Mongoose. The graph analysis engine lives in an independent server domain module and uses breadth-first traversal of reverse dependencies to find affected services, their shortest explanation paths and deterministic risk levels.
 
-See [architecture decisions](docs/ARCHITECTURE.md), [API reference](docs/API.md) and [Code0 usage](docs/AI-USAGE.md).
+See [architecture decisions](docs/ARCHITECTURE.md), [API reference](docs/API.md), [testing](docs/TESTING.md) and [Code0 usage](docs/AI-USAGE.md).
 
