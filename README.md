@@ -28,7 +28,7 @@ The health endpoint at `GET /api/health` returns 200 when MongoDB responds, or 5
 
 ## Architecture
 
-The client uses Vite, React and Tailwind. The Express API connects to MongoDB through Mongoose. The graph analysis engine will live in an independent server domain module.
+The client uses Vite, React and Tailwind. The Express API connects to MongoDB through Mongoose. The graph analysis engine lives in an independent server domain module and uses breadth-first traversal of reverse dependencies to find affected services, their shortest explanation paths and deterministic risk levels.
 
 See [architecture decisions](docs/ARCHITECTURE.md) and [Code0 usage](docs/AI-USAGE.md).
 
