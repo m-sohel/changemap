@@ -7,5 +7,6 @@ export const env = z
       .string()
       .min(1)
       .default('mongodb://127.0.0.1:27017/changemap'),
+    MONGODB_DB_NAME: z.string().trim().min(1).default('changemap'),
   })
   .parse(process.env)

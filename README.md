@@ -13,7 +13,7 @@ npm run dev:local
 
 The local command starts a real MongoDB process with a persistent development data directory in `server/.mongodb`. The first run downloads the MongoDB binary. Visit http://localhost:5173.
 
-To use an existing MongoDB server, copy `server/.env.example` to `server/.env`, configure `MONGODB_URI`, and run `npm run dev`. Vite proxies API requests to port 4000.
+To use an existing MongoDB server or Atlas cluster, copy `server/.env.example` to `server/.env`, configure `MONGODB_URI` and set `MONGODB_DB_NAME=changemap`. The database name is explicitly passed to Mongoose, so multiple projects can share a cluster using separate databases. Ensure the database user can read and write `changemap`. Run `npm run dev` from the repository root. Vite proxies API requests to port 4000. MongoDB creates the application collections when they are first used.
 
 ## Verification
 
@@ -30,5 +30,5 @@ The health endpoint at `GET /api/health` returns 200 when MongoDB responds, or 5
 
 The client uses Vite, React and Tailwind. The Express API connects to MongoDB through Mongoose. The graph analysis engine lives in an independent server domain module and uses breadth-first traversal of reverse dependencies to find affected services, their shortest explanation paths and deterministic risk levels.
 
-See [architecture decisions](docs/ARCHITECTURE.md) and [Code0 usage](docs/AI-USAGE.md).
+See [architecture decisions](docs/ARCHITECTURE.md), [API reference](docs/API.md) and [Code0 usage](docs/AI-USAGE.md).
 

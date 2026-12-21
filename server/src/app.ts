@@ -1,5 +1,7 @@
 import express from 'express'
 import mongoose from 'mongoose'
+import { ApiError, errorHandler } from './middleware/errors.js'
+import { apiRouter } from './routes/api.js'
 export const app = express()
 app.use(express.json())
 app.get('/api/health', async (_req, res) => {
@@ -13,3 +15,9 @@ app.get('/api/health', async (_req, res) => {
       .json({ success: false, status: 'unavailable', database: 'disconnected' })
   }
 })
+
+app.use('/api', apiRouter)
+app.use((_request, _response, next) =>
+  next(new ApiError(404, 'NOT_FOUND', 'Endpoint not found.')),
+)
+app.use(errorHandler)

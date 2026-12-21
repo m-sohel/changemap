@@ -27,7 +27,9 @@ Each result includes a human-readable reason for its risk classification.
 
 ## Persistence
 
-The graph is embedded in an architecture map document. Architecture edits will use atomic revision checks. Historical analyses will store immutable snapshots of service names, criticality, classifications, and paths so edits cannot change past results.
+The graph is embedded in an architecture map document. Architecture edits use an atomic compare-and-set operation against the map revision. A service deletion removes incident edges in the same database write. Limits of 100 services and 1,000 dependencies per map bound the workload and document size.
+
+Historical analyses are stored in a separate collection with an index on map ID and creation time. Each records the map name and revision, change description and type, and an immutable snapshot of service names, criticality, classifications, and paths. Analysis reports remain accessible after map edits or deletion.
 
 ## Scope
 
