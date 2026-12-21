@@ -31,7 +31,7 @@ Maps start at revision 0. Every successful mutation increments the revision once
 
 ## Reports
 
-Reports contain `id`, `mapId`, `mapName`, `mapRevision`, `changeType`, `description`, `createdAt`, `targetService`, `directlyAffected`, `indirectlyAffected`, `unaffected`, `riskLevel`, and `riskReasons`. Each affected service has a `distance` and a `dependencyPath` containing IDs and names in dependency order from the affected service to the target.
+Reports contain `id`, `mapId`, `mapName`, `mapRevision`, `changeType`, `description`, `createdAt`, `targetService`, `directlyAffected`, `indirectlyAffected`, `unaffected`, `riskLevel`, `riskReasons`, and `verificationChecklist`. Each affected service has a `distance` and a `dependencyPath` containing IDs and names in dependency order from the affected service to the target. The verification checklist is derived from the stored report snapshot and includes a target, direct integration and indirect end-to-end check for each involved service.
 
 History remains available by map ID and report ID after deletion of the original map.
 

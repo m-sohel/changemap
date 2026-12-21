@@ -79,6 +79,12 @@ export interface AnalysisInput {
   changeType: ChangeType
   description: string
 }
+export interface VerificationStep {
+  serviceId: string
+  serviceName: string
+  relationship: 'target' | 'direct' | 'indirect'
+  action: string
+}
 export interface AnalysisReport extends Omit<AnalysisInput, 'targetServiceId'> {
   id: string
   mapId: string
@@ -91,6 +97,7 @@ export interface AnalysisReport extends Omit<AnalysisInput, 'targetServiceId'> {
   unaffected: ServiceSnapshot[]
   riskLevel: Criticality
   riskReasons: string[]
+  verificationChecklist: VerificationStep[]
 }
 export interface HistoryPage {
   items: AnalysisReport[]

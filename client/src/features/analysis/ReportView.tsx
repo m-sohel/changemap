@@ -4,6 +4,7 @@ import {
   ChevronDown,
   CircleDot,
   GitBranch,
+  ListChecks,
   ScanLine,
   ShieldAlert,
 } from 'lucide-react'
@@ -151,6 +152,23 @@ export function ReportView({
             ))}
           </div>
         )}
+      </section>
+      <section className="report-group">
+        <h4>
+          <ListChecks size={16} /> Verification checklist
+          <span className="count">{report.verificationChecklist.length}</span>
+        </h4>
+        <ol className="verification-list">
+          {report.verificationChecklist.map((step, index) => (
+            <li key={step.serviceId}>
+              <span className="verification-index">{index + 1}</span>
+              <div>
+                <strong>{step.serviceName}</strong>
+                <p>{step.action}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
       <div className="report-saved">
         <CheckCircle2 size={15} /> Saved to analysis history

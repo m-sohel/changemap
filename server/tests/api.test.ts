@@ -262,6 +262,15 @@ describe('analysis API', () => {
       ),
     ).toEqual([frontend, payment, auth])
     expect(await Analysis.countDocuments({ mapId: map.id })).toBe(1)
+    expect(report.verificationChecklist).toEqual([
+      expect.objectContaining({ serviceId: auth, relationship: 'target' }),
+      expect.objectContaining({ serviceId: payment, relationship: 'direct' }),
+      expect.objectContaining({
+        serviceId: frontend,
+        relationship: 'indirect',
+        action: expect.stringContaining('frontend -> payment -> auth'),
+      }),
+    ])
     await api
       .patch(`/api/maps/${map.id}/services/${auth}`)
       .send({ revision: 5, name: 'Renamed' })

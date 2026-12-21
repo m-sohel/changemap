@@ -1,4 +1,5 @@
 import { analyzeImpact } from '../domain/graph/impactAnalyzer.js'
+import { generateVerificationChecklist } from '../domain/graph/verificationChecklist.js'
 import { ApiError } from '../middleware/errors.js'
 import { Analysis, type AnalysisRecord } from '../models/Analysis.js'
 import { ArchitectureMap } from '../models/ArchitectureMap.js'
@@ -7,7 +8,13 @@ import { checkRevision, getMap } from './maps.js'
 
 function analysisResponse(analysis: AnalysisRecord) {
   const { _id, mapId, report, ...metadata } = analysis
-  return { id: _id.toString(), mapId: mapId.toString(), ...metadata, ...report }
+  return {
+    id: _id.toString(),
+    mapId: mapId.toString(),
+    ...metadata,
+    ...report,
+    verificationChecklist: generateVerificationChecklist(report),
+  }
 }
 
 export async function createAnalysis(

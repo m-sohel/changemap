@@ -1272,6 +1272,44 @@ h4 {
   color: #84bcae;
   font-size: 11px;
 }
+.verification-list {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.verification-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px;
+  background: #152132;
+  border: 1px solid #31425a;
+  border-radius: 7px;
+}
+.verification-index {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #405a7c;
+  border-radius: 5px;
+  color: #b7d0ff;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.verification-list strong {
+  font-size: 12px;
+  color: #dfe8f6;
+}
+.verification-list p {
+  font-size: 11px;
+  color: #a7b9d0;
+  line-height: 1.55;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
 .history-layout {
   display: grid;
   grid-template-columns: minmax(240px, 330px) 1fr;

@@ -7,6 +7,7 @@ Service dependency and change impact analyzer built with React, Express, Node.js
 - Create architecture maps and register services with type and criticality.
 - Connect services using directed dependencies, inspect connections, and arrange nodes on an interactive graph.
 - Analyze potential downstream impact with cycle-safe traversal, shortest dependency paths, and documented risk rules.
+- Generate an actionable verification checklist for the target service and affected dependents.
 - Browse saved analysis reports and compare results across map revisions.
 
 ## Local development
