@@ -85,7 +85,7 @@ The MongoDB map embeds services and dependencies. Revision checks protect concur
 
 ## Code0 development experience
 
-Code0 was used during development to implement the verification checklist and demo graph. Each activity has its original task record, prompt, implementation commit and independently verified result in [AI-USAGE.md](docs/AI-USAGE.md).
+Code0 was used during development to implement the verification checklist, demo graph and accessible risk indicator. The [AI usage log](docs/AI-USAGE.md) documents the prompts, implementation commits, available task records and independently verified results.
 
 ## Known limitations and future work
 

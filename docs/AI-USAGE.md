@@ -5,7 +5,7 @@
 - VS Code extension: `frigga.code0`
 - [Official setup guide](https://www.frigga.cloud/docs/code0/install-and-connect)
 
-Code0 extension installation has been verified. The developer confirmed successful account sign-in on 21 December 2026 and executed the first implementation prompt using the Code0 workspace for `m-sohel/changemap`. The interaction is recorded below.
+Code0 extension installation has been verified. The developer confirmed successful account sign-in on 21 December 2026 and completed three development activities using the Code0 workspace for `m-sohel/changemap`. The interactions are recorded below.
 
 The project foundation, graph analysis engine, REST backend and initial frontend workflows were implemented with Codex.
 
@@ -73,12 +73,36 @@ Run the focused tests and explain the results.
 - [Code0 task record](../.code0/tasks/6b29fa921e966c2ba1d6e681.md)
 - Implementation commit `6292880`
 
+### 3. Accessible risk indicator — 22 December 2026
+
+**Development objective** Give analysis risk its own reusable visual indicator with a visible label and consistent styling across reports and history.
+
+**Prompt submitted in Code0**
+
+```text
+Create client/src/features/analysis/RiskBadge.tsx only. Export
+RiskBadge({level}: {level: Criticality}) using the existing
+Criticality type and formatLabel from client/src/api/types.ts.
+Render a compact, accessible visible risk label for low,
+medium, high and critical, with a colored indicator. Reuse the
+existing status-badge, badge-{level}, critical-dot, and
+critical-{level} CSS classes. Distinguish risk from service
+criticality with an accessible label. Run the client TypeScript
+build and explain the result. Do not edit other files.
+```
+
+**Code0 contribution** Added the requested `RiskBadge` component with visible risk text, level-specific badge and indicator classes, and an accessible risk-level label. Code0 reported successful TypeScript compilation and Vite production build. The developer confirmed this interaction; Code0 produced the component directly in the workspace.
+
+**Independent verification and outcome** Inspected the component and independently rendered all four risk levels, checking their labels and CSS classes. Accepted the component. Codex integrated it into current analysis and saved history views, verified the browser demonstration and ran the full lint, formatting, test and build checks successfully. The integrated critical-risk indicator appears in the README screenshots.
+
+- Implementation commit `e9f51a6`
+- Integration commit `16f83a2`
+
 ## Planned Code0 implementation activities
 
 These activities are planned and require actual Code0 execution before they can be recorded as completed.
 
 | Activity | Scope | Verification |
 |---|---|---|
-| Risk indicator | Reusable risk badge present and integrated; awaiting confirmation of the Code0 interaction | Independently rendered all four risk labels and exercised the integrated report view |
 | Report export | Implement a downloadable analysis report using the saved report snapshot | Verify exported metadata, impact groups, paths and risk reasons |
 
