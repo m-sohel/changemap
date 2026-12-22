@@ -14,6 +14,7 @@ Changes to shared services can affect downstream components through several laye
 - Analyze potential downstream impact with cycle-safe traversal, shortest dependency paths, and documented risk rules.
 - Generate an actionable verification checklist for the target service and affected dependents.
 - Browse saved analysis reports and compare results across map revisions.
+- Download current and historical analysis results as readable Markdown reports.
 
 ## Technology stack
 
@@ -31,7 +32,7 @@ Changes to shared services can affect downstream components through several laye
 2. Select **Authentication** and choose **Analyze service**.
 3. Select a breaking change and run the analysis.
 4. Inspect the graph highlights, risk reasons, shortest paths and verification checklist.
-5. Open **Analysis history** to revisit the saved report.
+5. Open **Analysis history** to revisit the saved report or choose **Download report** to export it as Markdown.
 
 For the demo, Authentication has one direct dependent (Payment), four indirect dependents (Order, Notification, API Gateway and Frontend), and two unaffected services (Inventory and User Database). Its estimated risk is critical.
 
@@ -85,7 +86,7 @@ The MongoDB map embeds services and dependencies. Revision checks protect concur
 
 ## Code0 development experience
 
-Code0 was used during development to implement the verification checklist, demo graph and accessible risk indicator. The [AI usage log](docs/AI-USAGE.md) documents the prompts, implementation commits, available task records and independently verified results.
+Code0 was used during development to implement the verification checklist, demo graph, accessible risk indicator and Markdown report formatter. The [AI usage log](docs/AI-USAGE.md) documents the prompts, implementation commits, available task records and independently verified results.
 
 ## Known limitations and future work
 

@@ -5,7 +5,7 @@
 - VS Code extension: `frigga.code0`
 - [Official setup guide](https://www.frigga.cloud/docs/code0/install-and-connect)
 
-Code0 extension installation has been verified. The developer confirmed successful account sign-in on 21 December 2026 and completed three development activities using the Code0 workspace for `m-sohel/changemap`. The interactions are recorded below.
+Code0 extension installation has been verified. The developer confirmed successful account sign-in on 21 December 2026 and completed four development activities using the Code0 workspace for `m-sohel/changemap`. The interactions are recorded below.
 
 The project foundation, graph analysis engine, REST backend and initial frontend workflows were implemented with Codex.
 
@@ -98,11 +98,27 @@ build and explain the result. Do not edit other files.
 - Implementation commit `e9f51a6`
 - Integration commit `16f83a2`
 
-## Planned Code0 implementation activities
+### 4. Markdown analysis report export — 22 December 2026
 
-These activities are planned and require actual Code0 execution before they can be recorded as completed.
+**Development objective** Produce a portable, readable report containing the analysis results and recommended verification steps.
 
-| Activity | Scope | Verification |
-|---|---|---|
-| Report export | Implement a downloadable analysis report using the saved report snapshot | Verify exported metadata, impact groups, paths and risk reasons |
+**Prompt submitted in Code0**
+
+```text
+Implement createAnalysisMarkdown(report: AnalysisReport): string
+in client/src/features/analysis/exportReport.ts.
+
+Include map metadata, risk reasons, affected services,
+dependency paths, unaffected services and the verification
+checklist.
+
+Handle empty impact groups and add Vitest tests in
+server/tests/reportExport.test.ts. Run the focused tests.
+```
+
+**Code0 contribution** Implemented the pure `createAnalysisMarkdown` formatter and two focused Vitest tests. The output includes map and analysis metadata, target service, risk level and reasons, direct and indirect impact paths, unaffected services and verification steps. Empty groups, reasons and checklist sections render as `None`. Code0 reported both tests passing, as confirmed by the developer.
+
+**Independent verification and outcome** Reviewed the implementation and independently ran both focused tests successfully. Accepted the formatter and tests. Codex integrated the browser download action into the shared report view so current and historical reports can be downloaded as `.md` files. Chromium downloaded both report variants, and the exported files were checked for risk, metadata, dependency paths and the verification checklist. The full 42-test suite and production build also passed.
+
+- Implementation commit `62a7db3`
 

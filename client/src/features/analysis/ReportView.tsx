@@ -3,6 +3,7 @@ import {
   CheckCircle2,
   ChevronDown,
   CircleDot,
+  Download,
   GitBranch,
   ListChecks,
   ScanLine,
@@ -14,7 +15,23 @@ import {
   type AnalysisReport,
   type Criticality,
 } from '../../api/types'
+import { Button } from '../../components/ui'
+import { createAnalysisMarkdown } from './exportReport'
 import { RiskBadge } from './RiskBadge'
+
+function downloadReport(report: AnalysisReport) {
+  const content = createAnalysisMarkdown(report)
+  const url = URL.createObjectURL(
+    new Blob([content], { type: 'text/markdown;charset=utf-8' }),
+  )
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `changemap-${report.id}.md`
+  document.body.appendChild(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
 
 export function CriticalityBadge({ level }: { level: Criticality }) {
   return (
@@ -92,6 +109,9 @@ export function ReportView({
         {report.description && (
           <p className="report-description">{report.description}</p>
         )}
+        <Button className="mt-3" onClick={() => downloadReport(report)}>
+          <Download size={15} /> Download report
+        </Button>
       </div>
       <div className={`risk-card risk-${report.riskLevel}`}>
         <div>

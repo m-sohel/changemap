@@ -47,5 +47,8 @@ On 22 December 2026, the complete eight-service demo ran in Chromium against the
 | Saved report accessible through history | Passed |
 | Browser runtime errors | Passed, zero page errors |
 | Full automated suite after demo integration | Passed, 40 tests |
+| Download current and historical reports as Markdown | Passed, both downloaded files checked for report contents |
+| Final automated suite with report export | Passed, 42 tests across eight files |
+| Final lint, format and production build | Passed |
 
-The demonstration map and report are available in the development database. The README links to screenshots captured from the verified browser workflow.
+The demonstration map and report are available in the development database. The temporary export-test report was removed after verification. The README links to screenshots captured from the verified browser workflow.
