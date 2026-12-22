@@ -3,7 +3,8 @@ import { Clock3, FileSearch, ScanLine } from 'lucide-react'
 import { api, errorMessage } from '../../api/client'
 import { formatLabel, type AnalysisReport } from '../../api/types'
 import { Button, ErrorBanner, Loading } from '../../components/ui'
-import { CriticalityBadge, ReportView } from './ReportView'
+import { ReportView } from './ReportView'
+import { RiskBadge } from './RiskBadge'
 
 export function HistoryView({
   mapId,
@@ -93,7 +94,7 @@ export function HistoryView({
                 >
                   <div>
                     <strong>{item.targetService.name}</strong>
-                    <CriticalityBadge level={item.riskLevel} />
+                    <RiskBadge level={item.riskLevel} />
                   </div>
                   <span>
                     {formatLabel(item.changeType)} · Rev {item.mapRevision}

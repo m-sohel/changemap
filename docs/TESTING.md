@@ -31,3 +31,21 @@ On 21 December 2026, a headless Chromium browser was used to exercise the live R
 | Browser runtime error check | Passed, zero page errors |
 
 Temporary maps and reports used during verification were removed from the development database.
+
+## Final demonstration verification
+
+On 22 December 2026, the complete eight-service demo ran in Chromium against the MongoDB Atlas `changemap` database. The application created an independent demo map with seven dependencies, ran an Authentication analysis and retrieved the saved report.
+
+| Check | Result |
+|---|---|
+| Atlas connection and application health endpoint | Passed |
+| Load demo creates eight services and seven dependencies | Passed |
+| Authentication impact classifications | Passed, 1 direct, 4 indirect, 2 unaffected |
+| Critical risk and visible graph highlights | Passed |
+| Rendered risk indicators for low, medium, high and critical | Passed |
+| Verification checklist for target and five dependents | Passed, 6 steps |
+| Saved report accessible through history | Passed |
+| Browser runtime errors | Passed, zero page errors |
+| Full automated suite after demo integration | Passed, 40 tests |
+
+The demonstration map and report are available in the development database. The README links to screenshots captured from the verified browser workflow.

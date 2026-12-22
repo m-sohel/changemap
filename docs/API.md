@@ -11,6 +11,7 @@ Successful requests return `{ "success": true, "data": ... }`. Health returns a 
 | GET | `/health` | | Health status |
 | GET | `/maps` | | Map summaries with service and dependency counts |
 | POST | `/maps` | `name`, optional `description` | New map (201) |
+| POST | `/maps/demo` | | New independent e-commerce demo map (201) |
 | GET | `/maps/:mapId` | | Full map |
 | PATCH | `/maps/:mapId` | `revision`, `name` and/or `description` | Updated map |
 | DELETE | `/maps/:mapId` | `revision` | Deleted map ID |

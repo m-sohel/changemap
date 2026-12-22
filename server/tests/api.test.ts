@@ -65,6 +65,39 @@ async function addDependency(
 }
 
 describe('architecture map API', () => {
+  it('creates independent demo maps with the expected graph and impact', async () => {
+    const first = (await api.post('/api/maps/demo').expect(201)).body.data
+    const second = (await api.post('/api/maps/demo').expect(201)).body.data
+    expect(first).toMatchObject({ name: 'E-commerce Platform', revision: 0 })
+    expect(first.services).toHaveLength(8)
+    expect(first.dependencies).toHaveLength(7)
+    expect(second.id).not.toBe(first.id)
+    const firstIds = new Set(
+      first.services.map((service: { id: string }) => service.id),
+    )
+    expect(
+      second.services.every(
+        (service: { id: string }) => !firstIds.has(service.id),
+      ),
+    ).toBe(true)
+    const auth = first.services.find(
+      (service: { identifier: string }) =>
+        service.identifier === 'authentication',
+    )
+    const response = await api
+      .post(`/api/maps/${first.id}/analyses`)
+      .send({
+        revision: 0,
+        targetServiceId: auth.id,
+        changeType: 'breaking-change',
+      })
+      .expect(201)
+    expect(response.body.data.riskLevel).toBe('critical')
+    expect(response.body.data.directlyAffected).toHaveLength(1)
+    expect(response.body.data.indirectlyAffected).toHaveLength(4)
+    expect(response.body.data.unaffected).toHaveLength(2)
+    expect(response.body.data.verificationChecklist).toHaveLength(6)
+  })
   it('creates, lists, retrieves and edits maps', async () => {
     const map = await createMap()
     expect(map).toMatchObject({

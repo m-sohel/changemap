@@ -5,7 +5,7 @@ import { env } from './config/env.js'
 export async function startServer(uri = env.MONGODB_URI) {
   await mongoose.connect(uri, {
     dbName: env.MONGODB_DB_NAME,
-    serverSelectionTimeoutMS: 5000,
+    serverSelectionTimeoutMS: 15000,
   })
   return app.listen(env.PORT, () =>
     console.log('ChangeMap API listening on port ' + env.PORT),

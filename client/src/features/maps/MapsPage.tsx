@@ -7,6 +7,7 @@ import {
   Network,
   Plus,
   Search,
+  Sparkles,
 } from 'lucide-react'
 import { api, errorMessage } from '../../api/client'
 import type { MapInput, MapSummary } from '../../api/types'
@@ -45,6 +46,20 @@ export function MapsPage() {
     }
   }
 
+  async function createDemoMap() {
+    if (busy) return
+    setBusy(true)
+    setError('')
+    try {
+      const map = await api.createDemoMap()
+      navigate(`/maps/${map.id}`)
+    } catch (failure) {
+      setError(errorMessage(failure))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const filtered =
     maps?.filter((map) =>
       `${map.name} ${map.description}`
@@ -64,15 +79,22 @@ export function MapsPage() {
             changes.
           </p>
         </div>
-        <Button
-          variant="primary"
-          onClick={() => {
-            setError('')
-            setCreateOpen(true)
-          }}
-        >
-          <Plus size={18} /> New map
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={createDemoMap} disabled={busy}>
+            <Sparkles size={17} />{' '}
+            {busy && !createOpen ? 'Loading demo…' : 'Load demo'}
+          </Button>
+          <Button
+            variant="primary"
+            disabled={busy}
+            onClick={() => {
+              setError('')
+              setCreateOpen(true)
+            }}
+          >
+            <Plus size={18} /> New map
+          </Button>
+        </div>
       </div>
       {error && !createOpen && (
         <ErrorBanner message={error} onDismiss={() => setError('')} />

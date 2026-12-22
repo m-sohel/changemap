@@ -61,6 +61,7 @@ export const api = {
     request<ArchitectureMap>(`/maps/${id}`, 'GET', undefined, signal),
   createMap: (input: MapInput) =>
     request<ArchitectureMap>('/maps', 'POST', input),
+  createDemoMap: () => request<ArchitectureMap>('/maps/demo', 'POST'),
   updateMap: (id: string, revision: number, input: MapInput) =>
     request<ArchitectureMap>(`/maps/${id}`, 'PATCH', { revision, ...input }),
   deleteMap: (id: string, revision: number) =>

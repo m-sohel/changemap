@@ -14,6 +14,7 @@ import {
   type AnalysisReport,
   type Criticality,
 } from '../../api/types'
+import { RiskBadge } from './RiskBadge'
 
 export function CriticalityBadge({ level }: { level: Criticality }) {
   return (
@@ -100,7 +101,7 @@ export function ReportView({
             <strong>{formatLabel(report.riskLevel)}</strong>
           </div>
         </div>
-        <CriticalityBadge level={report.riskLevel} />
+        <RiskBadge level={report.riskLevel} />
         <ul>
           {report.riskReasons.map((reason, index) => (
             <li key={index}>{reason}</li>

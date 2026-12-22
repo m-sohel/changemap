@@ -42,6 +42,10 @@ apiRouter.post('/maps', async (request, response) => {
   })
 })
 
+apiRouter.post('/maps/demo', async (_request, response) => {
+  response.status(201).json({ success: true, data: await maps.createDemoMap() })
+})
+
 apiRouter.get('/maps/:mapId', async (request, response) => {
   response.json({
     success: true,

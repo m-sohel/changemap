@@ -40,13 +40,45 @@ Run the focused tests and explain the implementation.
 - [Code0 task record](../.code0/tasks/6b2928761e966c2ba1d6a7ce.md)
 - Implementation commit `7050f82`
 
+### 2. E-commerce demo architecture — 22 December 2026
+
+**Development objective** Provide a reproducible architecture for the demonstration and test the expected downstream impact.
+
+**Prompt submitted in Code0**
+
+```text
+Implement a reproducible e-commerce demo architecture for ChangeMap.
+
+Create demoArchitecture.ts in server/src/domain/graph/
+and demoArchitecture.test.ts in server/tests/.
+
+Include eight services: Frontend, API Gateway, Order,
+Payment, Authentication, Inventory, Notification and User Database.
+
+Define realistic dependencies and criticality levels.
+Use a supplied ID generator so each new demo map has unique IDs.
+
+Test that analyzing Authentication identifies Payment as
+directly affected, four indirectly affected services,
+two unaffected services and critical risk.
+
+Keep the implementation independent of MongoDB and Express.
+Run the focused tests and explain the results.
+```
+
+**Code0 contribution** Implemented the pure `createDemoArchitecture(generateId)` factory with eight service definitions, seven directed dependencies and caller-supplied IDs. Added three unit tests covering architecture contents, ID uniqueness and expected authentication impact. Code0 reported passing focused tests and TypeScript compilation.
+
+**Independent verification and outcome** Inspected the generated files and task record, independently passed all three focused tests and built the server. Accepted the factory and tests. Codex integrated the factory into the demo-map REST endpoint and the Load demo action, adding MongoDB-generated identifiers for services and edges. The API test verifies independent persisted demo maps, the expected impact and the resulting checklist.
+
+- [Code0 task record](../.code0/tasks/6b29fa921e966c2ba1d6e681.md)
+- Implementation commit `6292880`
+
 ## Planned Code0 implementation activities
 
 These activities are planned and require actual Code0 execution before they can be recorded as completed.
 
 | Activity | Scope | Verification |
 |---|---|---|
-| Sample architecture | Implement a reproducible demo map with the e-commerce services and dependencies | Verify map contents and expected auth-service impact |
-| Risk indicator | Implement an accessible reusable risk badge for the analysis UI | Inspect all four visible risk labels and verify integration with reports |
+| Risk indicator | Reusable risk badge present and integrated; awaiting confirmation of the Code0 interaction | Independently rendered all four risk labels and exercised the integrated report view |
 | Report export | Implement a downloadable analysis report using the saved report snapshot | Verify exported metadata, impact groups, paths and risk reasons |
 

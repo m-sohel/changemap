@@ -1,5 +1,6 @@
 import { Types } from 'mongoose'
 import { buildDependencyGraph } from '../domain/graph/dependencyGraph.js'
+import { createDemoArchitecture } from '../domain/graph/demoArchitecture.js'
 import { ApiError } from '../middleware/errors.js'
 import { ArchitectureMap, type MapRecord } from '../models/ArchitectureMap.js'
 import type {
@@ -47,6 +48,36 @@ export async function listMaps() {
 
 export async function createMap(input: CreateMapInput) {
   const map = await ArchitectureMap.create(input)
+  return mapResponse(map.toObject())
+}
+
+export async function createDemoMap() {
+  const generateId = () => new Types.ObjectId().toHexString()
+  const graph = createDemoArchitecture(generateId)
+  buildDependencyGraph(graph)
+  const descriptions: Record<string, string> = {
+    frontend: 'Customer storefront and checkout interface.',
+    'api-gateway': 'Routes application requests to internal services.',
+    order: 'Manages shopping cart checkout and order processing.',
+    payment: 'Processes and authorizes customer payments.',
+    authentication: 'Validates identities and access tokens.',
+    inventory: 'Tracks product availability and stock reservations.',
+    notification: 'Sends payment and order notifications.',
+    'user-database': 'Stores user account data.',
+  }
+  const map = await ArchitectureMap.create({
+    name: 'E-commerce Platform',
+    description:
+      'Example architecture for exploring the impact of an authentication service change.',
+    services: graph.services.map((service) => ({
+      ...service,
+      description: descriptions[service.identifier] ?? '',
+    })),
+    dependencies: graph.dependencies.map((dependency) => ({
+      ...dependency,
+      id: generateId(),
+    })),
+  })
   return mapResponse(map.toObject())
 }
 
